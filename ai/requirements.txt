@@ -3,3 +3,4 @@ qdrant-client
 pymongo
 fastapi
 uvicorn
+dotenv

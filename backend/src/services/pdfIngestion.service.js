@@ -44,7 +44,13 @@ const ingestPDF = async ({ filePath, grade, subject, source }) => {
   }
 
   await Chunk.insertMany(chunks);
-  return chunks.length;
+  const savedChunks = await Chunk.find({
+  grade,
+  subject,
+  source,
+});
+
+return savedChunks;
 };
 
 module.exports = { ingestPDF };

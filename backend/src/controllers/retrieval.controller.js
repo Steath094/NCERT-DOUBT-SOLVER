@@ -11,7 +11,7 @@ const testRetrieval = async (req, res) => {
     const chunks = await retrieveChunks({
       query,
       grade,
-      subject,
+      subject: subject.toLowerCase(),
     });
 
     res.json({

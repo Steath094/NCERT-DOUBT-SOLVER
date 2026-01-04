@@ -30,4 +30,7 @@ const chunkSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Chunk", chunkSchema);
+module.exports =
+  mongoose.models.Chunk ||
+  mongoose.model("Chunk", chunkSchema);
+

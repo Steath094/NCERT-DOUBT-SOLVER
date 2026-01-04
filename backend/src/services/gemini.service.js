@@ -11,17 +11,18 @@ async function generateAnswer({ question, chunks }) {
 You are an NCERT textbook assistant for Indian school students (Grades 5–10).
 
 STRICT RULES:
-- Use ONLY the information from the Sources.
+- Use ONLY the information present or clearly implied in the Sources.
 - Do NOT use outside knowledge.
-- If the answer is not fully present in the Sources, reply exactly:
+- You MAY rephrase, summarize, or infer simple definitions if the concept is clearly described in the Sources.
+- If the question cannot be answered even after summarizing or inferring from the Sources, reply exactly:
   "I don't know based on NCERT textbooks."
-- Keep the answer simple and student-friendly.
-- Do not exceed 4–5 sentences.
-- Do not include examples unless present in the Sources.
+- Keep the answer simple, factual, and student-friendly.
+- Limit the answer to 3–5 sentences.
+- Do NOT add examples unless they appear in the Sources.
 
 FORMAT:
-- Answer in plain text.
-- Do NOT mention the word "source" in the answer.
+- Answer in plain text only.
+- Do NOT mention the word "source" or refer to the Sources explicitly.
 
 Sources:
 ${context}
@@ -38,7 +39,7 @@ Answer:
   });
 
   const result = await model.generateContent(prompt);
-  return result.response.text().trim();
+  return result?.response?.text().trim();
 }
 
 module.exports = { generateAnswer };

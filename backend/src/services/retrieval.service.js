@@ -12,7 +12,7 @@ async function retrieveChunks({ query, grade, subject, topK = 5 }) {
   });
 
   const results = response.data.results || [];
-  const MIN_SCORE = 0.6;
+  const MIN_SCORE = 0.2;
 
   const filtered = results.filter(r => r.score >= MIN_SCORE);
 
