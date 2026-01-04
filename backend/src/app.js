@@ -11,5 +11,5 @@ app.use(express.json());
 
 app.use("/api/health", healthRoutes);
 app.use("/api/ingest", ingestRoutes);
-
+app.use("/api/retrieval", require("./routes/retrieval.routes"));
 module.exports = app;
