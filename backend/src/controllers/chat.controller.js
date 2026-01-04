@@ -27,15 +27,22 @@ const chat = async (req, res) => {
     // 3️⃣ Generate grounded answer
     const answer = await generateAnswer({ question, chunks });
 
-    // 4️⃣ Build citations
-    const citations = chunks.map((c) => ({
-      grade: c.grade,
-      subject: c.subject,
-      chapter: c.chapter,
-      source: c.source,
+    const citations = chunks.map((c, idx) => ({
+        ref: idx + 1,
+        grade: c.grade,
+        subject: c.subject,
+        chapter: c.chapter,
+        source: c.source,
     }));
 
-    res.json({ answer, citations });
+
+    const MAX_CHARS = 600;
+    let finalAnswer = answer;
+    if (answer.length > MAX_CHARS) {
+      finalAnswer = answer.slice(0, MAX_CHARS) + "...";
+    }
+
+    res.json({ answer: finalAnswer, citations });
   } catch (err) {
     console.error("Chat error:", err.message);
     res.status(500).json({ error: "Chat failed" });
